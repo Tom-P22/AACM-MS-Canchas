@@ -72,7 +72,7 @@ public class CanchaService {
         if (emailUsuario != null && !emailUsuario.isBlank()) {
             try {
                 UsuarioInfoDTO usuario = restClientBuilder.build().get()
-                        .uri("http://ms-usuarios/api/v1/usuarios/internal/buscar/email/" + emailUsuario)
+                        .uri("http://ms-usuarios/api/v1/usuarios/buscar/email/{email}", emailUsuario)
                         .retrieve()
                         .body(UsuarioInfoDTO.class);
                 if (usuario != null) {
