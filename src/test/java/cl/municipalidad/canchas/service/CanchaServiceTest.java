@@ -8,6 +8,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -76,6 +77,18 @@ class CanchaServiceTest {
     }
 
     // ── TEST 1: GUARDAR CANCHA ÉXITO ──
+    @Test
+    void catalogoPublicoConsultaSoloCanchasActivas() {
+        when(canchaRepository.findAllEager()).thenReturn(List.of(crearCancha()));
+
+        assertThat(canchaService.obtenerCatalogoPublico()).singleElement()
+                .satisfies(cancha -> {
+                    assertThat(cancha.getIdCancha()).isEqualTo(1);
+                    assertThat(cancha.getRecinto()).isEqualTo("Complejo Deportivo Norte");
+                });
+        verify(canchaRepository, never()).findAll();
+    }
+
     @Test
     void guardarCancha_debeCrearCanchaCuandoRecintoExiste() {
         CanchaCreateRequest request = new CanchaCreateRequest();

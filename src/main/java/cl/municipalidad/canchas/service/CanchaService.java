@@ -85,6 +85,10 @@ public class CanchaService {
         return canchaRepository.findAll().stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
+    public List<CanchaResponse> obtenerCatalogoPublico() {
+        return canchaRepository.findAllEager().stream().map(this::mapToDTO).toList();
+    }
+
     // 3. Obtener una cancha por ID
     public CanchaResponse obtenerUnaCancha(Integer id) {
         Cancha cancha = canchaRepository.findById(id)

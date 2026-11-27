@@ -73,6 +73,12 @@ public class CanchaController {
         return ResponseEntity.ok(canchaService.obtenerTodasCanchas(emailUsuario));
     }
 
+    @GetMapping("/catalogo")
+    @Operation(summary = "Consultar el catálogo público de canchas activas")
+    public List<CanchaResponse> obtenerCatalogoPublico() {
+        return canchaService.obtenerCatalogoPublico();
+    }
+
     // 3. Obtener una Cancha por ID
     @GetMapping("/{id}")
     @Operation(
