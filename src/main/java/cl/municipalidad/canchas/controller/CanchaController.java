@@ -73,6 +73,19 @@ public class CanchaController {
         return ResponseEntity.ok(canchaService.obtenerTodasCanchas(emailUsuario));
     }
 
+    @GetMapping("/recintos")
+    @PreAuthorize("hasRole('ADMIN')")
+    public List<CanchaService.RecintoDisponible> listarRecintos() {
+        return canchaService.listarRecintos();
+    }
+
+    @PutMapping("/{id}/restaurar")
+    @PreAuthorize("hasRole('ADMIN')")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void restaurarCancha(@PathVariable Integer id) {
+        canchaService.cambiarEstadoCancha(id, true);
+    }
+
     @GetMapping("/catalogo")
     @Operation(summary = "Consultar el catálogo público de canchas activas")
     public List<CanchaResponse> obtenerCatalogoPublico() {

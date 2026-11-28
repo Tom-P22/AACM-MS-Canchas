@@ -85,6 +85,14 @@ public class CanchaService {
         return canchaRepository.findAll().stream().map(this::mapToDTO).collect(Collectors.toList());
     }
 
+    public List<RecintoDisponible> listarRecintos() {
+        return recintoRepository.findAll(org.springframework.data.domain.Sort.by("nombreRecinto")).stream()
+                .map(recinto -> new RecintoDisponible(recinto.getId(), recinto.getNombreRecinto()))
+                .toList();
+    }
+
+    public record RecintoDisponible(Long id, String nombre) {}
+
     public List<CanchaResponse> obtenerCatalogoPublico() {
         return canchaRepository.findAllEager().stream().map(this::mapToDTO).toList();
     }
@@ -113,9 +121,13 @@ public class CanchaService {
 
     // 5. Eliminar cancha (Baja lógica)
     public void eliminarCancha(Integer id) {
+        cambiarEstadoCancha(id, false);
+    }
+
+    public void cambiarEstadoCancha(Integer id, boolean activo) {
         Cancha cancha = canchaRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Cancha no encontrada para eliminar con ID: " + id));
-        cancha.setActivo(false);
+        cancha.setActivo(activo);
         canchaRepository.save(cancha);
     }
 
