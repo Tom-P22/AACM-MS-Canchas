@@ -28,3 +28,9 @@ WHERE NOT EXISTS (SELECT 1 FROM cancha WHERE nombre = 'Cancha Futsal Techada A')
 INSERT INTO cancha (nombre, tipo_de_cancha, fecha_registro, direccion, capacidad, recinto_id, activo)
 SELECT 'Cancha de Básquetbol Multiuso', 'PARQUET', '2026-03-12', 'Calle Deporte Real 450', 20, 2, true FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM cancha WHERE nombre = 'Cancha de Básquetbol Multiuso');
+
+-- Precios iniciales de las canchas de demostración. Conserva los precios editados.
+UPDATE cancha SET precio = 35000 WHERE precio IS NULL AND nombre = 'Cancha Central de Fútbol';
+UPDATE cancha SET precio = 18000 WHERE precio IS NULL AND nombre = 'Cancha de Tenis Fernando González';
+UPDATE cancha SET precio = 15000 WHERE precio IS NULL AND nombre = 'Cancha Futsal Techada A';
+UPDATE cancha SET precio = 22000 WHERE precio IS NULL AND nombre = 'Cancha de Básquetbol Multiuso';

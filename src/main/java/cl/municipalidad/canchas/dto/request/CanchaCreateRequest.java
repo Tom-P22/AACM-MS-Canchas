@@ -37,4 +37,8 @@ public class CanchaCreateRequest {
     @Positive(message = "La capacidad de usuarios o espectadores debe ser mayor a 0")
     @Max(value = 100000, message = "Capacidad demasiado alta para un recinto municipal")
     private Integer capacidad;
+
+    @Positive
+    @Max(10000000)
+    private Integer precio;
 }

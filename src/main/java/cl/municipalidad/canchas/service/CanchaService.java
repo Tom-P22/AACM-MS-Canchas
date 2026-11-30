@@ -43,7 +43,8 @@ public class CanchaService {
                 cancha.getDireccion(),
                 cancha.getRecinto() != null ? cancha.getRecinto().getNombreRecinto() : "Sin Recinto",
                 cancha.getCapacidad(),
-                cancha.getActivo()
+                cancha.getActivo(),
+                cancha.getPrecio()
         );
     }
 
@@ -61,6 +62,7 @@ public class CanchaService {
         cancha.setDireccion(request.getDireccion());
         cancha.setCapacidad(request.getCapacidad());
         cancha.setRecinto(recinto);
+        cancha.setPrecio(request.getPrecio());
         cancha.setActivo(true);
 
         Cancha guardada = canchaRepository.save(cancha);
@@ -115,6 +117,7 @@ public class CanchaService {
         cancha.setDireccion(request.getDireccion());
         cancha.setCapacidad(request.getCapacidad());
 
+        if (request.getPrecio() != null) cancha.setPrecio(request.getPrecio());
         Cancha actualizada = canchaRepository.save(cancha);
         return mapToDTO(actualizada);
     }

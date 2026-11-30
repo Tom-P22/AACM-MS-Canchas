@@ -34,6 +34,8 @@ public class Cancha {
     @Column(nullable = false)
     private Integer capacidad;
 
+    private Integer precio;
+
     @ManyToOne
     @JoinColumn(name = "recinto_id", nullable = false)
     private Recinto recinto;

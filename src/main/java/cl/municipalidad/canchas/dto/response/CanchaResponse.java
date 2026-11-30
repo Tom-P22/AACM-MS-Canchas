@@ -19,4 +19,5 @@ public class CanchaResponse {
     private String recinto; // El nombre del recinto deportivo en formato String directo
     private Integer capacidad;
     private Boolean activo;
+    private Integer precio;
 }
